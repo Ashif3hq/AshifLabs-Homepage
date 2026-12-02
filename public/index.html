@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ashif Labs · Software for scientists and engineers</title>
+<meta name="description" content="Focused software for the lab: NMRcanvas, molCanvas, MetxaLab and Fluid-MechLab. Built in France by Ashif Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but calm and scientific: a studio site for lab software
+   IDEA the page is an instrument printout: a spectrum is the hero, each app is a trace
+   PICTURE a full-width 1H NMR spectrum with integral curve, the main peak tagged NMRcanvas
+   COLOUR brand ink #13111c ground at night, white by day; purple #a99cf0 / #4b3bd6 leads
+   TYPE Instrument Serif italic (matches the AL lockup) + IBM Plex Sans
+   LAYOUT laptop: nav, title + intro across the top, spectrum full width beneath; phone: stacked, spectrum shorter */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1b22;--mute:#5f5c66;--acc:#4b3bd6;--accInk:#ffffff;--soft:#f6f5f2;--line:#e3e1dc;--trace:#1d1b22}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(44px,6.4vw,84px)}
+h2{font-size:clamp(34px,4vw,52px)}
+h3{font-size:30px}
+p{margin:0}
+.serif-i{font-style:italic}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav.top .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Instrument Serif",serif;font-style:italic;font-size:26px;line-height:1}
+.logo .m{font-size:30px;letter-spacing:-.12em}
+.logo .m b,.logo .w b{font-weight:400;color:var(--acc)}
+.logo .bar{width:1px;height:26px;background:var(--line)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.lang{font-size:14px;border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--mute)}
+.lang b{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:500 16px "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid var(--acc);cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--accInk)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero{padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero-top p{font-size:18px;color:var(--mute);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.fig{position:relative;height:clamp(240px,30vw,380px);margin-top:clamp(24px,3vw,40px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px "IBM Plex Mono",monospace;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .tag{font:500 14px "IBM Plex Sans",sans-serif;fill:var(--acc)}
+.fig .tag2{font:13px "IBM Plex Sans",sans-serif;fill:var(--mute)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:32px}
+.sec-head p{color:var(--mute);font-size:17px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.app:not(.feature){grid-template-columns:minmax(0,1fr)}
+.app{background:none;border:0;border-top:1.5px solid var(--ink);border-radius:0;padding:20px 0 8px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start}
+.app svg{width:120px;height:90px}
+.app .st{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--mute)}
+.app .st.live{color:var(--acc)}
+.app p{color:var(--mute);font-size:15px;margin-top:6px}
+.app a.more{display:inline-block;margin-top:12px;font-weight:500;color:var(--acc);text-decoration:none}
+.app.feature{grid-column:1/-1;grid-template-columns:220px minmax(0,1fr)}
+.app.feature svg{width:220px;height:130px}
+.app.feature h3{font-size:40px}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:28px}
+.principles h3{font-size:26px;margin-bottom:8px}
+.principles p{color:var(--mute);font-size:15px}
+.founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.founder blockquote{margin:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(28px,3vw,40px);line-height:1.15}
+.founder p+p{margin-top:12px}
+.founder .body p{color:var(--mute)}
+.join{background:var(--soft);color:var(--ink);--accInk:var(--ink)}
+.join button{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.join input{background:#fff!important;border-color:var(--line)!important}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.join p{opacity:.85;margin-top:10px}
+.join form{display:flex;gap:10px;flex-wrap:wrap}
+.join input{flex:1 1 220px;min-height:48px;border-radius:6px;border:1px solid color-mix(in srgb,var(--accInk) 40%,transparent);background:color-mix(in srgb,var(--accInk) 12%,transparent);color:var(--accInk);padding:0 18px;font:16px "IBM Plex Sans",sans-serif}
+.join input::placeholder{color:color-mix(in srgb,var(--accInk) 70%,transparent)}
+.join button{background:var(--accInk);color:var(--acc);border-color:var(--accInk)}
+.join .ok{width:100%;font-size:14px;margin-top:4px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{font:600 14px "IBM Plex Sans",sans-serif;color:var(--ink);margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+.legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.sample{font-size:13px;color:var(--mute);margin-top:12px}
+.cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:520px;margin-left:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:10;font-size:14px}
+.cookie p{color:var(--mute)}
+.cookie .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cookie .btn{min-height:40px;font-size:14px;padding:0 16px}
+@media(max-width:960px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero-top,.sec-head,.founder,.join .wrap{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:1fr 1fr}.principles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.apps{grid-template-columns:minmax(0,1fr)}.app,.app.feature{grid-template-columns:minmax(0,1fr)}.app.feature svg{width:100%;max-width:300px}.links{display:none}.lang{margin-left:auto}}
+@media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s ease-out .2s forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Ashif Labs home"><span class="m">A<b>L</b></span><span class="bar"></span><span class="w">Ashif<b>Labs</b></span></a>
+  <div class="links"><a href="#apps">Apps</a><a href="#principles">How we build</a><a href="#about">About</a><a href="#join">Contact</a></div>
+  <span class="lang"><b>EN</b> · FR</span>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="hero-top">
+    <h1>Software for scientists and engineers, built by one.</h1>
+    <div>
+      <p>Ashif Labs makes focused tools for the lab: NMR, chemical structures, mechanical testing and fluid mechanics. Each one does a single job well, opens fast and keeps your data yours.</p>
+      <div class="cta"><a class="btn primary" href="#apps">Try NMRcanvas</a><a class="btn ghost" href="#apps">See all apps</a></div>
+    </div>
+  </div>
+  <div class="fig" id="spec" role="img" aria-label="Drawing of a proton NMR spectrum with its integral curve; the tallest peak is labelled NMRcanvas, now live"></div>
+</div></header>
+
+<section class="band" id="apps"><div class="wrap">
+  <div class="sec-head">
+    <h2>Four tools, one bench</h2>
+    <p>One live today, three in development. Each app has its own site and pricing; this page is where they meet.</p>
+  </div>
+  <div class="apps">
+    <article class="app feature">
+      <svg viewBox="0 0 220 130" aria-hidden="true"><path d="M6 118H214" stroke="var(--line)" stroke-width="2"/><path d="M10 116 L40 115 L48 70 L52 114 L58 60 L62 115 L96 115 L104 22 L108 114 L112 30 L118 115 L160 115 L166 84 L170 114 L176 92 L180 115 L212 116" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 100 C60 100 80 98 100 60 C110 40 130 40 160 38 C175 36 190 30 212 30" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+      <div>
+        <span class="st live">Live now</span>
+        <h3>NMRcanvas</h3>
+        <p>Open, phase, pick and integrate NMR spectra in the browser, then export a figure ready for your paper. Built by someone who runs spectra every week.</p>
+        <a class="more" href="#">nmrcanvas.com →</a>
+      </div>
+    </article>
+    <article class="app">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"><path d="M40 20 L60 9 L80 20 L80 43 L60 55 L40 43Z"/><path d="M45 23 L60 15 M75 40 L60 49 M44 40 L44 24" stroke-width="1.5"/><path d="M80 43 L100 55 M60 55 L60 78 M40 20 L22 10"/></g><text x="103" y="62" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono">OH</text></svg>
+      <div><span class="st">In development</span><h3>molCanvas</h3><p>Draw chemical structures right in the browser. No installs, no licence server.</p></div>
+    </article>
+    <article class="app">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 80H112M12 80V8" stroke="var(--line)" stroke-width="2"/><path d="M12 80 L52 30 C62 18 80 14 108 16" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M12 80 L52 30" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="3 3" transform="translate(4 0)"/><text x="40" y="66" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono">E</text></svg>
+      <div><span class="st">In development</span><h3>MetxaLab</h3><p>Load compression test data and get Young's modulus straight away, without wrestling a spreadsheet.</p></div>
+    </article>
+    <article class="app">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"><path d="M6 24 C30 24 40 40 60 40 S90 24 114 24"/><path d="M6 45 C30 45 40 52 60 52 S90 45 114 45" opacity=".75"/><path d="M6 66 C30 66 40 64 60 64 S90 66 114 66" opacity=".5"/></g><circle cx="60" cy="46" r="9" fill="var(--soft)" stroke="var(--mute)" stroke-width="1.5"/></svg>
+      <div><span class="st">In development · macOS</span><h3>Fluid-MechLab</h3><p>A native Mac app for running and analysing fluid mechanics tests.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="principles" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:28px">How we build</h2>
+  <div class="principles">
+    <div><h3>One job, done well</h3><p>No suites you have to learn for a month. Each tool covers one step of real lab work and gets out of the way.</p></div>
+    <div><h3>Your data stays yours</h3><p>Files are processed on your device wherever possible. We collect only what the account needs, under EU data protection rules.</p></div>
+    <div><h3>Fair, simple pricing</h3><p>A free tier to try every app, clear monthly or yearly plans, and academic pricing for students and labs.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="about" style="background:var(--soft)"><div class="wrap founder">
+  <blockquote>“I write the tools I wish my lab had.”</blockquote>
+  <div class="body">
+    <p style="color:var(--ink);font-weight:500">Ashif Labs is a one-person software studio based in France.</p>
+    <p>It started with scripts for my own spectra and test rigs. Colleagues kept asking for them, so they became proper apps. Every feature comes from a real bench problem, and every email gets answered by the person who wrote the code.</p>
+    <p><a href="#join" style="color:var(--acc);font-weight:500;text-decoration:none">Tell me the tool you wish existed →</a></p>
+  </div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+  <div><h2>Hear when the next app ships</h2><p>One short email per launch. No spam, unsubscribe in one click.</p></div>
+  <form id="nl" novalidate>
+    <label for="em" class="sr" style="position:absolute;left:-9999px">Email address</label>
+    <input id="em" type="email" placeholder="you@university.fr" autocomplete="email">
+    <button class="btn" type="submit">Subscribe</button>
+    <p class="ok" id="ok" hidden></p>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top"><span class="m">A<b>L</b></span><span class="bar"></span><span class="w">Ashif<b>Labs</b></span></a><p style="margin-top:12px;max-width:26em">Software for scientists and engineers. Made in France.</p></div>
+    <div><h4>Apps</h4><ul><li><a href="#">NMRcanvas</a></li><li><a href="#">molCanvas</a></li><li><a href="#">MetxaLab</a></li><li><a href="#">Fluid-MechLab</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>hello@ashiflabs.com</li><li><a href="#">X · @ashiflabs</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Mentions légales</a></li><li><a href="#">Politique de confidentialité</a></li><li><a href="#">CGV / Terms</a></li><li><a href="#" id="ckOpen">Gestion des cookies</a></li></ul></div>
+  </div>
+  <div class="legal">
+    <span>© 2026 Ashif Labs, nom commercial de Prénom NOM, entrepreneur individuel (EI)</span>
+    <span>SIRET 000 000 000 00000</span>
+    <span>12 rue Exemple, 75000 Paris, France</span>
+    <span>TVA non applicable, art. 293 B du CGI</span>
+    <span>Hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</span>
+  </div>
+  <p class="sample">Mockup: the name, SIRET, address and email above are sample values to replace.</p>
+</div></footer>
+
+<div class="cookie" id="ck" hidden role="dialog" aria-label="Cookies">
+  <p><strong style="color:var(--ink)">Cookies</strong><br>We use only essential cookies, plus privacy-friendly audience stats if you agree. <a href="#" style="color:var(--acc)">En savoir plus</a></p>
+  <div class="row"><button class="btn primary" data-c="all">Accept</button><button class="btn ghost" data-c="none">Refuse</button></div>
+</div>
+
+<script>
+{
+const s=document.getElementById('spec');
+const peaks=[[7.26,.18,.012],[7.31,.22,.012],[7.36,.14,.012],[4.12,.35,.01],[4.14,.5,.01],[4.10,.5,.01],[4.08,.35,.01],[3.71,1,.009],[2.31,.42,.01],[2.04,.62,.009],[1.27,.45,.01],[1.25,.9,.01],[1.23,.45,.01],[0.88,.3,.012]];
+const f=x=>peaks.reduce((a,[c,h,w])=>a+h*w*w/((x-c)**2+w*w),0);
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,ml=8,mr=8,mt=40,mb=30;
+  const lo=0,hi=8.5,X=p=>ml+(hi-p)/(hi-lo)*(W-ml-mr),Y=v=>H-mb-v*(H-mt-mb);
+  const n=Math.max(400,Math.round(W*1.5));let d='',ys=[];
+  for(let i=0;i<=n;i++){const p=hi-(hi-lo)*i/n;ys.push(f(p));d+=(i?'L':'M')+X(p).toFixed(1)+' '+Y(f(p)).toFixed(1);}
+  let cum=0,tot=ys.reduce((a,b)=>a+b,0),di='';
+  ys.forEach((v,i)=>{cum+=v;const p=hi-(hi-lo)*i/n;di+=(i?'L':'M')+X(p).toFixed(1)+' '+(H-mb-12-(cum/tot)*(H-mt-mb)*.55).toFixed(1);});
+  let ticks='';const step=W<520?2:1;
+  for(let p=0;p<=8;p+=step)ticks+=`<line x1="${X(p)}" x2="${X(p)}" y1="${H-mb}" y2="${H-mb+5}" stroke="var(--mute)"/><text x="${X(p)}" y="${H-8}" text-anchor="middle">${p}</text>`;
+  const px=X(3.71),py=Y(1);
+  s.innerHTML=`<svg aria-hidden="true">
+<line x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}" stroke="var(--line)" stroke-width="1.5"/>${ticks}
+<text x="${W-mr}" y="${H-8}" text-anchor="end" style="display:${W<520?'none':'inline'}">ppm</text>
+<path d="${di}" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>
+<path id="trace" d="${d}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>
+<line x1="${px+6}" y1="${py+4}" x2="${px+34}" y2="${py-14}" stroke="var(--acc)"/>
+<text class="tag" x="${px+38}" y="${py-14}">NMRcanvas</text>
+<text class="tag2" x="${px+38}" y="${py+4}">live now · nmrcanvas.com</text>
+</svg>`;
+  const t=s.querySelector('#trace');if(t)t.style.setProperty('--len',Math.ceil(t.getTotalLength()));
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const nl=document.getElementById('nl'),ok=document.getElementById('ok');
+nl.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('em').value.trim();ok.hidden=false;ok.textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks. In the real site this would add you to the list (mockup, nothing was sent).':'Please enter a valid email address.';});
+
+const ck=document.getElementById('ck');let seen=null;
+try{seen=localStorage.getItem('al-cookie')}catch(e){}
+if(!seen)ck.hidden=false;
+ck.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;try{localStorage.setItem('al-cookie',c.dataset.c)}catch(err){}ck.hidden=true;});
+document.getElementById('ckOpen').addEventListener('click',e=>{e.preventDefault();ck.hidden=false;});
+}
+</script>
+
+</body>
+</html>

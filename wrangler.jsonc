@@ -1,5 +1,13 @@
 {
   "name": "ashiflabs-homepage",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public", "not_found_handling": "single-page-application" }
+  "assets": { "directory": "./public", "not_found_handling": "single-page-application" },
+  // ashiflabs.com must be an active zone in this Cloudflare account before this deploys.
+  // Cloudflare creates the DNS records and TLS certificates for both hostnames.
+  "routes": [
+    { "pattern": "ashiflabs.com", "custom_domain": true },
+    { "pattern": "www.ashiflabs.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": false
 }

@@ -3,28 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ashif Labs · Lab software for chemists and engineers</title>
-<meta name="description" content="Ashif Labs builds apps that turn raw lab data into results: NMR spectra into peak lists, structures into figures, test curves into material properties. In your browser or on Mac. Made in France.">
-<meta property="og:title" content="Ashif Labs · Lab software for chemists and engineers">
+<title>AshifLabs · Lab software for chemists and engineers</title>
+<meta name="description" content="AshifLabs builds apps that turn raw lab data into results: NMR spectra into peak lists, structures into figures, test curves into material properties. In your browser or on Mac. Made in France.">
+<meta property="og:title" content="AshifLabs · Lab software for chemists and engineers">
 <meta property="og:description" content="NMRcanvas, molCanvas and more. Your files never leave your computer.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f3eee3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f3eee3'/%3E%3Cpath d='M32 8 53 20v24L32 56 11 44V20z' fill='none' stroke='%231d1c1a' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23c62a1e' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#f3eee3;--ink:#1d1c1a;--mute:#56524b;--red:#c62a1e;--rule:rgba(52,82,128,.09)}
+:root{color-scheme:light;--paper:#fbf8f2;--ink:#1c1a24;--mute:#5a5664;--red:#4a3bd4;--rule:rgba(214,207,193,.55)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:16px/1.6 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip;background-color:var(--paper);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
 background-size:220px 220px,28px 28px,28px 28px;background-attachment:fixed}
 [hidden]{display:none!important}
 a{color:inherit}
 .hand{font-family:"Caveat",cursive;color:var(--red);font-weight:500}
 #mol{position:fixed;top:0;right:0;width:54vw;height:100svh;z-index:0;pointer-events:none;overflow:hidden}
 nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:20px;padding:14px max(4vw,16px)}
-.logo{font-weight:700;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px;background:var(--paper);padding:2px 6px 2px 0}
+.logo{display:flex;align-items:center;background:var(--paper);padding:2px 8px 2px 0}
+.logo img{display:block;height:50px;width:auto}
 .links{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px;background:var(--paper);padding:2px 0 2px 8px}
 .links a{text-decoration:none;color:var(--mute)}
 .links a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
@@ -90,7 +91,7 @@ footer .legal{margin-top:14px;font-size:12px}
 </svg>
 
 <nav>
-  <a class="logo" href="#s0"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M11 1.5 20.5 7v10L11 22.5 1.5 17V7z" fill="none" stroke="#1d1c1a" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="12" r="4" fill="none" stroke="#c62a1e" stroke-width="2"/></svg>Ashif Labs</a>
+  <a class="logo" href="#s0"><img src="ashiflabs-logo.svg" alt="AshifLabs" height="44" width="159"></a>
   <div class="links"><a href="#s1">NMRcanvas</a><a href="#s2">molCanvas</a><a href="#s4">Pricing</a><a href="#s5">Contact</a><a class="btn go sm" href="https://nmrcanvas.com/">Open NMRcanvas</a></div>
 </nav>
 
@@ -98,7 +99,7 @@ footer .legal{margin-top:14px;font-size:12px}
 <section class="scene" id="s0"><div class="col">
   <span class="note hand">ethyl 4-vinylbenzoate: one molecule, every app ↘</span>
   <h1>Lab software for chemists and engineers.</h1>
-  <p class="lead">Ashif Labs builds apps that turn raw lab data into results: NMR spectra into peak lists, structures into figures, test curves into material properties. In your browser or on Mac.</p>
+  <p class="lead">AshifLabs builds apps that turn raw lab data into results: NMR spectra into peak lists, structures into figures, test curves into material properties. In your browser or on Mac.</p>
   <div class="cta"><a class="btn go" href="https://nmrcanvas.com/">Try NMRcanvas free</a><a class="btn" href="#s1">Scroll the molecule ↓</a></div>
 </div></section>
 
@@ -136,7 +137,7 @@ footer .legal{margin-top:14px;font-size:12px}
     <li><span><b>MetxaLab.</b> Load compression test data and get Young's modulus straight from the stress–strain curve.</span></li>
     <li><span><b>Fluid-MechLab.</b> A native Mac app for running and analysing fluid mechanics experiments.</span></li>
   </ul>
-  <p class="lead">Both in development. Every Ashif Labs app keeps your files on your own computer and exports to the software you already use.</p>
+  <p class="lead">Both in development. Every AshifLabs app keeps your files on your own computer and exports to the software you already use.</p>
 </div></section>
 
 <section class="scene" id="s4"><div class="col">
@@ -161,7 +162,7 @@ footer .legal{margin-top:14px;font-size:12px}
 <section class="scene" id="s5"><div class="col">
   <span class="note hand">what should we draw next?</span>
   <h2>Tell me the tool your lab is missing.</h2>
-  <p class="lead">Ashif Labs is an independent studio in France run by a working scientist. Write to hello@ashiflabs.com, or get one email per launch:</p>
+  <p class="lead">AshifLabs is an independent studio in France run by a working scientist. Write to hello@ashiflabs.com, or get one email per launch:</p>
   <form id="nl" novalidate>
     <label for="em" style="position:absolute;left:-9999px">Email address</label>
     <input id="em" type="email" placeholder="you@university.fr" autocomplete="email">
@@ -172,8 +173,8 @@ footer .legal{margin-top:14px;font-size:12px}
 </main>
 
 <footer>
-  <div class="row"><b style="color:var(--ink)">Ashif Labs</b><a href="https://nmrcanvas.com/">NMRcanvas</a><a href="https://ashif3hq.github.io/molCanvas/">molCanvas</a><a href="https://x.com/ashiflabs">X</a><a href="https://www.linkedin.com/in/ashiflabs">LinkedIn</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a><a href="#">CGV</a><a href="#" id="ckOpen">Cookies</a></div>
-  <div class="legal">© 2026 Ashif Labs, nom commercial de Prénom NOM, entrepreneur individuel (EI) · SIRET 000 000 000 00000 · 12 rue Exemple, 75000 Paris · TVA non applicable, art. 293 B du CGI · Hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</div>
+  <div class="row"><b style="color:var(--ink)">AshifLabs</b><a href="https://nmrcanvas.com/">NMRcanvas</a><a href="https://ashif3hq.github.io/molCanvas/">molCanvas</a><a href="https://x.com/ashiflabs">X</a><a href="https://www.linkedin.com/in/ashiflabs">LinkedIn</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a><a href="#">CGV</a><a href="#" id="ckOpen">Cookies</a></div>
+  <div class="legal">© 2026 AshifLabs, nom commercial de Prénom NOM, entrepreneur individuel (EI) · SIRET 000 000 000 00000 · 12 rue Exemple, 75000 Paris · TVA non applicable, art. 293 B du CGI · Hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</div>
 </footer>
 
 <div class="cookie" id="ck" hidden role="dialog" aria-label="Cookies">
@@ -209,8 +210,8 @@ B.forEach(([p,q,ord,side])=>{let a=P[p],b=P[q];[a,b]=trim(a,b,atoms[p]?13:0,atom
 inner.forEach(([p,q])=>{const a=P[p],b=P[q],k=.78;const[a2,b2]=trim([a[0]*k,a[1]*k],[b[0]*k,b[1]*k],7,7);d+=sk(a2,b2);});
 const ink=document.getElementById('ink'),sh=document.getElementById('shadow'),notes=document.getElementById('notes'),svg=document.getElementById('mol');
 const lbl=Object.entries(atoms).map(([k,t])=>`<text x="${P[k][0]}" y="${P[k][1]+8}" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="23">${t}</text>`).join('');
-ink.innerHTML=`<path d="${d}" fill="none" stroke="#1d1c1a" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><g fill="#1d1c1a">${lbl}</g>`;
-sh.innerHTML=`<path d="${d}" fill="none" stroke="#3b362e" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><g fill="#3b362e">${lbl}</g>`;
+ink.innerHTML=`<path d="${d}" fill="none" stroke="#1c1a24" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><g fill="#1c1a24">${lbl}</g>`;
+sh.innerHTML=`<path d="${d}" fill="none" stroke="#3a3747" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><g fill="#3a3747">${lbl}</g>`;
 // red-pen notes per section (hand-drawn loop + label), shown while that part is in focus
 const ell=(cx,cy,rx,ry)=>{let s='';for(let i=0;i<=40;i++){const t=i/40*Math.PI*2.15+.3,w=1+rnd()*.06;s+=(i?'L':'M')+(cx+Math.cos(t)*rx*w).toFixed(1)+' '+(cy+Math.sin(t)*ry*w).toFixed(1);}return s;};
 const N=[
@@ -218,7 +219,7 @@ const N=[
  [2,ell(0,0,82,78),[[-40,-96,'C₆H₄, para']]],
  [3,ell(-138,15,46,34),[[-140,-24,'C=C → polymer']]]
 ];
-notes.innerHTML=N.map(([i,e,ts])=>`<g data-n="${i}" opacity="0" style="transition:opacity .5s"><path d="${e}" fill="none" stroke="#c62a1e" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${ts.map(([x,y,t])=>`<text x="${x}" y="${y}" fill="#c62a1e" font-family="Caveat" font-weight="700" font-size="9" text-anchor="middle">${t}</text>`).join('')}</g>`).join('');
+notes.innerHTML=N.map(([i,e,ts])=>`<g data-n="${i}" opacity="0" style="transition:opacity .5s"><path d="${e}" fill="none" stroke="#4a3bd4" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${ts.map(([x,y,t])=>`<text x="${x}" y="${y}" fill="#4a3bd4" font-family="Caveat" font-weight="700" font-size="9" text-anchor="middle">${t}</text>`).join('')}</g>`).join('');
 // camera keyframes per section: centre x, centre y, units visible across the shorter side
 const K=[[20,-14,720],[232,-20,210],[0,0,250],[-140,6,170],[20,-14,820],[20,-14,720]];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

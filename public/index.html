@@ -10,8 +10,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fbf8f2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--paper:#fbf8f2;--ink:#1c1a24;--mute:#5a5664;--red:#4a3bd4;--rule:rgba(214,207,193,.55)}
 *{box-sizing:border-box;min-width:0}
@@ -68,8 +67,16 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 footer .legal{margin-top:14px;font-size:12px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.plan{border:2px solid var(--ink);background:var(--paper);padding:12px;border-radius:3px}
+.plan.hi{box-shadow:4px 4px 0 var(--red)}
+.plan h3{font-size:14px;font-weight:600;margin:0}
+.plan .amt{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:4px 0}
+.plan .amt span{font-size:13px;font-weight:400;color:var(--mute)}
+.plan p{font-size:13px;color:var(--mute)}
 .cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 16px;z-index:10;font-size:13px}
 .cookie .row{display:flex;gap:10px;margin-top:10px}
+@media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){
  #mol{width:100vw;height:44svh}
  nav{background:var(--paper);border-bottom:1px solid rgba(29,28,26,.15)}
@@ -92,7 +99,7 @@ footer .legal{margin-top:14px;font-size:12px}
 
 <nav>
   <a class="logo" href="#s0"><img src="ashiflabs-logo.svg" alt="AshifLabs" height="44" width="159"></a>
-  <div class="links"><a href="#s1">NMRcanvas</a><a href="#s2">molCanvas</a><a href="#s4">Pricing</a><a href="#s5">Contact</a><a class="btn go sm" href="https://nmrcanvas.com/">Open NMRcanvas</a></div>
+  <div class="links"><a href="#s1">NMRcanvas</a><a href="#s2">molCanvas</a><a href="#s4">Prices</a><a href="#s5">Contact</a><a class="btn go sm" href="https://nmrcanvas.com/">Open NMRcanvas</a></div>
 </nav>
 
 <main>
@@ -141,20 +148,25 @@ footer .legal{margin-top:14px;font-size:12px}
 </div></section>
 
 <section class="scene" id="s4"><div class="col">
-  <span class="note hand">no licence server, no account.</span>
+  <span class="note hand">no licence server. Prices are final, no VAT added.</span>
   <h2>Pricing</h2>
+  <p class="lead" style="margin-top:12px"><b style="color:var(--ink)">NMRcanvas</b> · Pro is free for everyone until 31 December 2026.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p class="amt">€0</p><p>Open, process, integrate and export spectra.</p></div>
+    <div class="plan hi"><h3>Pro</h3><p class="amt">€10.99<span>/month</span></p><p>or €109.99 per year. All Pro features.</p></div>
+    <div class="plan"><h3>Academic Pro</h3><p class="amt">€69.99<span>/year</span></p><p>All of Pro, with a university email.</p></div>
+  </div>
   <div style="overflow-x:auto"><table>
-    <thead><tr><th>App</th><th>Runs on</th><th>Price</th></tr></thead>
+    <thead><tr><th>Other apps</th><th>Runs on</th><th>Price</th></tr></thead>
     <tbody>
-      <tr><td>NMRcanvas</td><td>Web, Mac</td><td>Free · Pro free until 31 Dec 2026</td></tr>
       <tr><td>molCanvas</td><td>Web, Mac</td><td>Free</td></tr>
       <tr><td>MetxaLab</td><td colspan="2">In development</td></tr>
       <tr><td>Fluid-MechLab</td><td colspan="2">In development</td></tr>
     </tbody>
   </table></div>
-  <div style="margin-top:20px">
+  <p class="formats">Payments by card through Stripe. Cancel anytime from your account; the plan runs to the end of the paid period. TVA non applicable, art. 293 B du CGI. <a href="legal/terms.html">Terms of sale</a></p>
+  <div style="margin-top:14px">
     <details><summary>Are my files uploaded anywhere?</summary><p>No. The web apps process everything in your browser, and projects save as files on your computer.</p></details>
-    <details><summary>What do the Mac apps need?</summary><p>A Mac with Apple silicon. NMRcanvas needs macOS 14 or later.</p></details>
     <details><summary>Can my lab get an invoice?</summary><p>Yes, on request, for universities and companies.</p></details>
   </div>
 </div></section>
@@ -173,14 +185,10 @@ footer .legal{margin-top:14px;font-size:12px}
 </main>
 
 <footer>
-  <div class="row"><b style="color:var(--ink)">AshifLabs</b><a href="https://nmrcanvas.com/">NMRcanvas</a><a href="https://ashif3hq.github.io/molCanvas/">molCanvas</a><a href="https://x.com/ashiflabs">X</a><a href="https://www.linkedin.com/in/ashiflabs">LinkedIn</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a><a href="#">CGV</a><a href="#" id="ckOpen">Cookies</a></div>
+  <div class="row"><b style="color:var(--ink)">AshifLabs</b><a href="https://nmrcanvas.com/">NMRcanvas</a><a href="https://ashif3hq.github.io/molCanvas/">molCanvas</a><a href="https://x.com/ashiflabs">X</a><a href="https://www.linkedin.com/in/ashiflabs">LinkedIn</a><a href="#s4">Pricing</a><a href="legal/terms.html">Terms (CGV)</a><a href="legal/privacy.html">Privacy</a><a href="legal/cookies.html">Cookies</a><a href="legal/mentions-legales.html">Mentions légales</a></div>
   <div class="legal">© 2026 AshifLabs, nom commercial de Prénom NOM, entrepreneur individuel (EI) · SIRET 000 000 000 00000 · 12 rue Exemple, 75000 Paris · TVA non applicable, art. 293 B du CGI · Hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</div>
 </footer>
 
-<div class="cookie" id="ck" hidden role="dialog" aria-label="Cookies">
-  <p>Only essential cookies, plus privacy-friendly stats if you agree.</p>
-  <div class="row"><button class="btn go sm" data-c="all">Accept</button><button class="btn sm" data-c="none">Refuse</button></div>
-</div>
 
 <script>
 {
@@ -190,11 +198,6 @@ scenes.forEach(s=>io.observe(s));scenes[0].classList.add('in');
 
 const nl=document.getElementById('nl'),ok=document.getElementById('ok');
 nl.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('em').value.trim();ok.hidden=false;ok.textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks! Signup is not connected yet. For now, email hello@ashiflabs.com.':'Please enter a valid email address.';});
-const ck=document.getElementById('ck');let seen=null;
-try{seen=localStorage.getItem('al-cookie')}catch(e){}
-if(!seen)ck.hidden=false;
-ck.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;try{localStorage.setItem('al-cookie',c.dataset.c)}catch(err){}ck.hidden=true;});
-document.getElementById('ckOpen').addEventListener('click',e=>{e.preventDefault();ck.hidden=false;});
 
 // ethyl 4-vinylbenzoate, skeletal formula, bond length 60
 const P={r0:[60,0],r1:[30,52],r2:[-30,52],r3:[-60,0],r4:[-30,-52],r5:[30,-52],c7:[112,-30],o8:[112,-92],o9:[164,0],c10:[216,-30],c11:[268,0],v1:[-112,30],v2:[-164,0]};

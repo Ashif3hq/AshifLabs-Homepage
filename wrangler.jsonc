@@ -8,6 +8,5 @@
     { "pattern": "ashiflabs.com", "custom_domain": true },
     { "pattern": "www.ashiflabs.com", "custom_domain": true }
   ],
-  "workers_dev": true,
-  "preview_urls": false
+  "workers_dev": true
 }

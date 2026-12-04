@@ -1,4 +1,4 @@
-# Ashif Labs homepage
+# AshifLabs homepage
 
 Static site served as a Cloudflare Worker (static assets only).
 
@@ -10,3 +10,7 @@ Cloudflare dashboard > Workers & Pages > Create > Import a repository > pick thi
 Build command: none. Deploy command: `npx wrangler deploy`. Every push to `main` redeploys.
 
 Local: `npx wrangler dev`
+
+## Domain
+Served on https://ashiflabs.com (www redirects to it) via Worker custom domains in `wrangler.jsonc`.
+Security and cache headers live in `public/_headers`.

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AshifLabs · Lab software for chemists and engineers</title>
-<meta name="description" content="AshifLabs builds apps that turn raw lab data into results: NMR spectra into peak lists, IR spectra into functional groups, structures into figures, test curves into material properties. In your browser or on Mac. Made in France.">
+<meta name="description" content="AshifLabs builds apps that turn raw lab data into results: structures into figures, NMR spectra into peak lists, IR spectra into functional groups, test curves into material properties. In your browser or on Mac. Made in France.">
 <meta property="og:title" content="AshifLabs · Lab software for chemists and engineers">
-<meta property="og:description" content="NMRcanvas, IRcanvas, molCanvas and more. Your files never leave your computer.">
+<meta property="og:description" content="molCanvas, NMRcanvas, IRcanvas, MetxaLab and more. Your files never leave your computer.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fbf8f2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -74,6 +74,7 @@ footer .legal{margin-top:14px;font-size:12px}
 .plan .amt{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:4px 0}
 .plan .amt span{font-size:13px;font-weight:400;color:var(--mute)}
 .plan p{font-size:13px;color:var(--mute)}
+.ph{font-size:15px;margin:22px 0 0}
 .cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 16px;z-index:10;font-size:13px}
 .cookie .row{display:flex;gap:10px;margin-top:10px}
 @media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
@@ -99,32 +100,17 @@ footer .legal{margin-top:14px;font-size:12px}
 
 <nav>
   <a class="logo" href="#s0"><img src="ashiflabs-logo.svg" alt="AshifLabs" height="44" width="159"></a>
-  <div class="links"><a href="#s1">NMRcanvas</a><a href="#s2">molCanvas</a><a href="#s3">IRcanvas</a><a href="#s5">Prices</a><a href="#s6">Contact</a><a class="btn go sm" href="https://nmrcanvas.com/">Open NMRcanvas</a></div>
+  <div class="links"><a href="#s1">molCanvas</a><a href="#s2">NMRcanvas</a><a href="#s3">IRcanvas</a><a href="#s4">MetxaLab</a><a href="#s6">Prices</a><a href="founder.html">About the founder</a><a class="btn go sm" href="https://nmrcanvas.com/">Open NMRcanvas</a></div>
 </nav>
 
 <main>
 <section class="scene" id="s0"><div class="col">
   <span class="note hand">ethyl 4-vinylbenzoate: one molecule, every app ↘</span>
   <h1>Lab software for chemists and engineers.</h1>
-  <p class="lead">AshifLabs builds apps that turn raw lab data into results: NMR spectra into peak lists, structures into figures, test curves into material properties. In your browser or on Mac.</p>
+  <p class="lead">AshifLabs builds apps that turn raw lab data into results: structures into figures, NMR and IR spectra into peak lists and functional groups, test curves into material properties. In your browser or on Mac.</p>
   <div class="cta"><a class="btn go" href="https://nmrcanvas.com/">Try NMRcanvas free</a><a class="btn" href="#s1">Scroll the molecule ↓</a></div>
 </div></section>
-
 <section class="scene" id="s1"><div class="col">
-  <span class="note hand">this CH₂ is a quartet at δ 4.38. NMRcanvas finds it for you.</span>
-  <h2>NMRcanvas</h2>
-  <p class="lead">Open almost any 1D ¹H or ¹³C file and get a processed, phased, integrated spectrum with multiplets, a journal-ready peak list and likely assignments.</p>
-  <ul class="list">
-    <li><span><b>Integrals you know.</b> Drag a region, type a value, every integral normalises.</span></li>
-    <li><span><b>Polymer panel.</b> DPₙ and Mₙ by end-group analysis, copolymer composition.</span></li>
-    <li><span><b>Batch a series.</b> One setup, a whole folder, one table with mean ± SD.</span></li>
-    <li><span><b>SI in one click.</b> ACS-style data strings and figures, ready to print.</span></li>
-  </ul>
-  <p class="formats">Opens Bruker, Varian, JEOL, Spinsolve, NMRPipe, nmrML, JCAMP-DX, .mnova, CSV · free, Pro free until 31 Dec 2026</p>
-  <div class="cta"><a class="btn go" href="https://nmrcanvas.com/">Open the web app</a><a class="btn" href="https://github.com/Ashif3hq/NMRemView/releases/latest">Mac app</a></div>
-</div></section>
-
-<section class="scene" id="s2"><div class="col">
   <span class="note hand">drew this ring in two clicks. molCanvas.</span>
   <h2>molCanvas</h2>
   <p class="lead">A free structure editor for organic and polymer chemists. Draw fast, pull from 350+ presets and get a clean figure into your paper or slides.</p>
@@ -134,9 +120,21 @@ footer .legal{margin-top:14px;font-size:12px}
     <li><span><b>Solubility.</b> Hansen parameters and 43 solvents ranked by distance.</span></li>
     <li><span><b>ChemDraw files.</b> Open and save .cdxml, plus SMILES, MOL, SDF, PDB.</span></li>
   </ul>
-  <div class="cta"><a class="btn go" href="https://ashif3hq.github.io/molCanvas/">Draw in your browser</a><a class="btn" href="https://github.com/Ashif3hq/molCanvas/releases/latest">Mac app</a></div>
+  <div class="cta"><a class="btn go" href="https://molcanvas.ashiflabs.com/">Draw in your browser</a><a class="btn" href="https://github.com/Ashif3hq/molCanvas/releases/latest">Mac app</a></div>
 </div></section>
-
+<section class="scene" id="s2"><div class="col">
+  <span class="note hand">this CH₂ is a quartet at δ 4.38. NMRcanvas finds it for you.</span>
+  <h2>NMRcanvas</h2>
+  <p class="lead">Open almost any 1D ¹H or ¹³C file and get a processed, phased, integrated spectrum with multiplets, a journal-ready peak list and likely assignments.</p>
+  <ul class="list">
+    <li><span><b>Integrals you know.</b> Drag a region, type a value, every integral normalises.</span></li>
+    <li><span><b>Polymer panel.</b> DPₙ and Mₙ by end-group analysis, copolymer composition.</span></li>
+    <li><span><b>Batch a series.</b> One setup, a whole folder, one table with mean ± SD.</span></li>
+    <li><span><b>SI in one click.</b> ACS-style data strings and figures, ready to print.</span></li>
+  </ul>
+  <p class="formats">Opens Bruker, Varian, JEOL, Spinsolve, NMRPipe, nmrML, JCAMP-DX, .mnova, CSV · free, Pro free until 14 Jan 2027</p>
+  <div class="cta"><a class="btn go" href="https://nmrcanvas.com/">Open the web app</a><a class="btn" href="https://github.com/Ashif3hq/NMRemView/releases/latest">Mac app</a></div>
+</div></section>
 <section class="scene" id="s3"><div class="col">
   <span class="note hand">that C=O stretch at 1720 cm⁻¹ says ester. IRcanvas tells you why.</span>
   <h2>IRcanvas</h2>
@@ -150,32 +148,48 @@ footer .legal{margin-top:14px;font-size:12px}
   <p class="formats">Opens Bruker OPUS, Thermo OMNIC, PerkinElmer, JCAMP-DX, .spc, Agilent, Excel, CSV · free</p>
   <div class="cta"><a class="btn go" href="https://ircanvas.ashiflabs.com/">Open IRcanvas</a></div>
 </div></section>
-
 <section class="scene" id="s4"><div class="col">
-  <span class="note hand">open this C=C and you get a polymer. Then test it.</span>
+  <span class="note hand">open this C=C and you get a polymer. Then crush it.</span>
+  <h2>MetxaLab</h2>
+  <p class="lead">Mechanical test analysis in your browser. Load raw compression, tensile or 3-point flexural data and get Young's modulus, strength and yield in a few clicks.</p>
+  <ul class="list">
+    <li><span><b>Opens your machine's files.</b> Instron, ZwickRoell, Shimadzu, MTS, Lloyd, Tinius Olsen, CSV and Excel.</span></li>
+    <li><span><b>Modulus by regression.</b> Pick the linear region, get E with R² and the fitted line drawn on the curve.</span></li>
+    <li><span><b>Full results.</b> Max stress, 0.2 % offset yield, toughness, energy and elongation at break.</span></li>
+    <li><span><b>Figures for papers.</b> 300 dpi PNG or paste straight into PowerPoint and Word.</span></li>
+  </ul>
+  <p class="formats">Compression, tensile, flexural (ASTM D790 / ISO 178) · English, Français, Español, Euskara · free, Pro free until 14 Jan 2027</p>
+  <div class="cta"><a class="btn go" href="https://metxa.ashiflabs.com/">Open MetxaLab</a></div>
+</div></section>
+<section class="scene" id="s5"><div class="col">
+  <span class="note hand">next: watch it flow.</span>
   <h2>Next on the bench</h2>
   <ul class="list">
-    <li><span><b>MetxaLab.</b> Load compression test data and get Young's modulus straight from the stress–strain curve.</span></li>
     <li><span><b>Fluid-MechLab.</b> A native Mac app for running and analysing fluid mechanics experiments.</span></li>
   </ul>
-  <p class="lead">Both in development. Every AshifLabs app keeps your files on your own computer and exports to the software you already use.</p>
+  <p class="lead">In development. Every AshifLabs app keeps your files on your own computer and exports to the software you already use.</p>
 </div></section>
-
-<section class="scene" id="s5"><div class="col">
+<section class="scene" id="s6"><div class="col">
   <span class="note hand">no licence server. Prices are final, no VAT added.</span>
   <h2>Pricing</h2>
-  <p class="lead" style="margin-top:12px"><b style="color:var(--ink)">NMRcanvas</b> · Pro is free for everyone until 31 December 2026.</p>
+  <p class="lead" style="margin-top:12px"><b style="color:var(--ink)">Every app's Pro version is free until 14 January 2027.</b> After that:</p>
+  <h3 class="ph">NMRcanvas</h3>
   <div class="plans">
     <div class="plan"><h3>Free</h3><p class="amt">€0</p><p>Open, process, integrate and export spectra.</p></div>
     <div class="plan hi"><h3>Pro</h3><p class="amt">€10.99<span>/month</span></p><p>or €109.99 per year. All Pro features.</p></div>
     <div class="plan"><h3>Academic Pro</h3><p class="amt">€69.99<span>/year</span></p><p>All of Pro, with a university email.</p></div>
+  </div>
+  <h3 class="ph">MetxaLab</h3>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p class="amt">€0</p><p>Load, plot and analyse your tests.</p></div>
+    <div class="plan hi"><h3>Researcher</h3><p class="amt">€9<span>/month</span></p><p>or €90 per year. All Pro features.</p></div>
+    <div class="plan"><h3>Lab licence</h3><p class="amt">€400<span>/year</span></p><p>Pro for your whole lab.</p></div>
   </div>
   <div style="overflow-x:auto"><table>
     <thead><tr><th>Other apps</th><th>Runs on</th><th>Price</th></tr></thead>
     <tbody>
       <tr><td>molCanvas</td><td>Web, Mac</td><td>Free</td></tr>
       <tr><td>IRcanvas</td><td>Web</td><td>Free</td></tr>
-      <tr><td>MetxaLab</td><td colspan="2">In development</td></tr>
       <tr><td>Fluid-MechLab</td><td colspan="2">In development</td></tr>
     </tbody>
   </table></div>
@@ -185,8 +199,7 @@ footer .legal{margin-top:14px;font-size:12px}
     <details><summary>Can my lab get an invoice?</summary><p>Yes, on request, for universities and companies.</p></details>
   </div>
 </div></section>
-
-<section class="scene" id="s6"><div class="col">
+<section class="scene" id="s7"><div class="col">
   <span class="note hand">what should we draw next?</span>
   <h2>Tell me the tool your lab is missing.</h2>
   <p class="lead">AshifLabs is an independent studio in France run by a working scientist. Write to hello@ashiflabs.com, or get one email per launch:</p>
@@ -200,7 +213,7 @@ footer .legal{margin-top:14px;font-size:12px}
 </main>
 
 <footer>
-  <div class="row"><b style="color:var(--ink)">AshifLabs</b><a href="https://nmrcanvas.com/">NMRcanvas</a><a href="https://ashif3hq.github.io/molCanvas/">molCanvas</a><a href="https://ircanvas.ashiflabs.com/">IRcanvas</a><a href="https://x.com/ashiflabs">X</a><a href="https://www.linkedin.com/in/ashiflabs">LinkedIn</a><a href="#s5">Pricing</a><a href="legal/terms.html">Terms (CGV)</a><a href="legal/privacy.html">Privacy</a><a href="legal/cookies.html">Cookies</a><a href="legal/mentions-legales.html">Mentions légales</a></div>
+  <div class="row"><b style="color:var(--ink)">AshifLabs</b><a href="https://molcanvas.ashiflabs.com/">molCanvas</a><a href="https://nmrcanvas.com/">NMRcanvas</a><a href="https://ircanvas.ashiflabs.com/">IRcanvas</a><a href="https://metxa.ashiflabs.com/">MetxaLab</a><a href="founder.html">About the founder</a><a href="https://x.com/ashiflabs">X</a><a href="https://www.linkedin.com/in/ashiflabs">LinkedIn</a><a href="#s6">Pricing</a><a href="legal/terms.html">Terms (CGV)</a><a href="legal/privacy.html">Privacy</a><a href="legal/cookies.html">Cookies</a><a href="legal/mentions-legales.html">Mentions légales</a></div>
   <div class="legal">© 2026 AshifLabs, nom commercial de Prénom NOM, entrepreneur individuel (EI) · SIRET 000 000 000 00000 · 12 rue Exemple, 75000 Paris · TVA non applicable, art. 293 B du CGI · Hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</div>
 </footer>
 
@@ -233,14 +246,14 @@ sh.innerHTML=`<path d="${d}" fill="none" stroke="#3a3747" stroke-width="5" strok
 // red-pen notes per section (hand-drawn loop + label), shown while that part is in focus
 const ell=(cx,cy,rx,ry)=>{let s='';for(let i=0;i<=40;i++){const t=i/40*Math.PI*2.15+.3,w=1+rnd()*.06;s+=(i?'L':'M')+(cx+Math.cos(t)*rx*w).toFixed(1)+' '+(cy+Math.sin(t)*ry*w).toFixed(1);}return s;};
 const N=[
- [1,ell(218,-30,34,26),[[218,-62,'CH₂  δ 4.38 (q, 2H)'],[256,22,'CH₃  δ 1.39 (t, 3H)']]],
- [2,ell(0,0,82,78),[[-40,-96,'C₆H₄, para']]],
+ [2,ell(218,-30,34,26),[[218,-62,'CH₂  δ 4.38 (q, 2H)'],[256,22,'CH₃  δ 1.39 (t, 3H)']]],
+ [1,ell(0,0,82,78),[[-40,-96,'C₆H₄, para']]],
  [3,ell(136,-42,50,68),[[62,-96,'C=O  1720 cm⁻¹'],[128,42,'C–O  1275 cm⁻¹']]],
  [4,ell(-138,15,46,34),[[-140,-24,'C=C → polymer']]]
 ];
 notes.innerHTML=N.map(([i,e,ts])=>`<g data-n="${i}" opacity="0" style="transition:opacity .5s"><path d="${e}" fill="none" stroke="#4a3bd4" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${ts.map(([x,y,t])=>`<text x="${x}" y="${y}" fill="#4a3bd4" font-family="Caveat" font-weight="700" font-size="9" text-anchor="middle">${t}</text>`).join('')}</g>`).join('');
 // camera keyframes per section: centre x, centre y, units visible across the shorter side
-const K=[[20,-14,720],[232,-20,210],[0,0,250],[146,-52,300],[-140,6,170],[20,-14,820],[20,-14,720]];
+const K=[[20,-14,720],[0,0,250],[232,-20,210],[146,-52,300],[-140,6,170],[20,-14,620],[20,-14,820],[20,-14,720]];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const prog=()=>{const H=innerHeight,y=scrollY+H*.4,tops=scenes.map(s=>s.offsetTop);let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const span=(tops[i+1]??tops[i]+H)-tops[i];return Math.min(scenes.length-1,i+Math.max(0,Math.min(1,(y-tops[i])/span)));};
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
